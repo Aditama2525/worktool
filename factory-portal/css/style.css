@@ -154,8 +154,8 @@ pre{
     padding:20px;
     border-radius:10px;
     min-height:400px;
+    overflow:auto;
 }
-
 .toast{
     position:fixed;
     bottom:20px;

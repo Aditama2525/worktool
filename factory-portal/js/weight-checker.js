@@ -1,3 +1,17 @@
+function saveData(){
+
+    localStorage.setItem(
+        "tokanData",
+        document.getElementById("tokan").value
+    );
+
+    localStorage.setItem(
+        "totoData",
+        document.getElementById("toto").value
+    );
+
+}
+
 function proses(text){
 
     let atasMap = {};
@@ -75,8 +89,8 @@ function proses(text){
 function buatBaris(data){
 
     return data
-        .map(x => `${x.berat}kg→${x.jumlah}個`)
-        .join("　");
+        .map(x => `(${x.berat}kg→${x.jumlah}個)`)
+        .join("、");
 
 }
 
@@ -122,8 +136,7 @@ function generate(){
         if(tokan.atas.length){
 
             hasil.push(
-                "トーカン㊤　" +
-                buatBaris(tokan.atas)
+                "トーカン㊤  " + "{　" + buatBaris(tokan.atas) + "　}"
             );
 
         }
@@ -131,8 +144,7 @@ function generate(){
         if(tokan.bawah.length){
 
             hasil.push(
-                "トーカン㊦　" +
-                buatBaris(tokan.bawah)
+                "トーカン㊦  " + "{　" + buatBaris(tokan.bawah) + "　}"
             );
 
         }
@@ -140,12 +152,12 @@ function generate(){
         if(produkTerisi > 1){
 
             hasil.push(
-                `トーカン合計　${tokan.total}個`
+                `\nトーカン合計　${tokan.total}個`
             );
 
         }
 
-        hasil.push("");
+        hasil.push("\n");
 
     }
 
@@ -154,8 +166,7 @@ function generate(){
         if(toto.atas.length){
 
             hasil.push(
-                "トート㊤　" +
-                buatBaris(toto.atas)
+                "トート㊤  " + "{　" + buatBaris(toto.atas) + "　}"
             );
 
         }
@@ -163,8 +174,7 @@ function generate(){
         if(toto.bawah.length){
 
             hasil.push(
-                "トート㊦　" +
-                buatBaris(toto.bawah)
+                "トート㊦  " + "{　" + buatBaris(toto.bawah) + "　}"
             );
 
         }
@@ -172,12 +182,12 @@ function generate(){
         if(produkTerisi > 1){
 
             hasil.push(
-                `トート合計　${toto.total}個`
+                `\nトート合計　${toto.total}個`
             );
 
         }
 
-        hasil.push("");
+        hasil.push("\n");
 
     }
 
@@ -211,23 +221,47 @@ function copyResult(){
 
 function clearAll(){
 
-    document.getElementById("tokan").value = "";
-    document.getElementById("toto").value = "";
+    document.getElementById("tokan").value="";
+    document.getElementById("toto").value="";
+
+    localStorage.removeItem("tokanData");
+    localStorage.removeItem("totoData");
 
     generate();
 
 }
 
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener(
+    "DOMContentLoaded",
+    ()=>{
 
-    document
+        document.getElementById("tokan").value =
+            localStorage.getItem("tokanData")
+            || "";
+
+        document.getElementById("toto").value =
+            localStorage.getItem("totoData")
+            || "";
+
+        document
         .getElementById("tokan")
-        .addEventListener("input",generate);
+        .addEventListener("input",()=>{
 
-    document
+            saveData();
+            generate();
+
+        });
+
+        document
         .getElementById("toto")
-        .addEventListener("input",generate);
+        .addEventListener("input",()=>{
 
-    generate();
+            saveData();
+            generate();
 
-});
+        });
+
+        generate();
+
+    }
+);
